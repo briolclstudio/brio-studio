@@ -23,7 +23,9 @@ index.html        estructura y textos
 styles.css        colores, fuentes, cajas, flexbox y efectos
 script.js         datos y lógica (variables, condicionales, bucles)
 efectos.js        portada ASCII, storytelling y transición cinética
-img/              piezas con marca de agua
+img/              piezas con marca de agua (WebP, 1200 px y 600 px)
+fonts/            Bodoni Moda y Jost alojadas aquí (woff2 variables)
+js/               GSAP 3.12.5
 .htaccess         seguridad para Hostinger / Apache
 _headers          seguridad para Netlify / Cloudflare Pages
 herramientas/     script de marca de agua

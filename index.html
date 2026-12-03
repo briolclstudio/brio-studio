@@ -10,16 +10,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- SEGURIDAD: Política de Seguridad de Contenido (CSP).
-       Solo deja cargar código y estilos de este sitio, de Google Fonts y de GSAP (cdnjs).
+       Todo (código, estilos, fuentes e imágenes) se carga SOLO desde este sitio.
        Si alguien lograra inyectar un <script> de otro lado, el navegador lo bloquea. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>BRIO_STUDIO — Diseño gráfico y de marca</title>
   <meta name="description" content="Lucas Chavarro López, diseñador gráfico en Bogotá. Identidad de marca, piezas promocionales, empaques y locales.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <!-- VELOCIDAD: las dos fuentes principales se piden de una vez, sin esperar al CSS.
+       Están alojadas en este mismo servidor (sin depender de Google Fonts). -->
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- "?v=" es la versión: súbela cuando cambies el archivo para que el navegador no use la copia vieja -->
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
@@ -252,12 +254,10 @@
   </dialog>
 
   <!-- GSAP: librería de animación para la transición cinética -->
-  <!-- SEGURIDAD: "integrity" (SRI) es la huella del archivo. Si alguien lo modifica
-       en el servidor externo, la huella no coincide y el navegador NO lo ejecuta. -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
-          integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"
-          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="script.js"></script>
-  <script src="efectos.js"></script>
+  <!-- VELOCIDAD: "defer" descarga los scripts sin frenar la página y los corre en orden
+       cuando el HTML ya está listo. GSAP 3.12.5 vive en js/ (copia verificada con su huella SRI). -->
+  <script src="js/gsap.min.js" defer></script>
+  <script src="script.js?v=2" defer></script>
+  <script src="efectos.js?v=2" defer></script>
 </body>
 </html>

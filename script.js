@@ -112,7 +112,7 @@ const proyectos = [
     reto: "La oferta no se leía desde la calle: se perdía entre la foto y los adornos.",
     idea: "Tipografía más grande, la foto del propio local de fondo y el precio como protagonista.",
     resultado: "Una pieza que se entiende en dos segundos, impresa en la vitrina o en el estado de WhatsApp.",
-    imagenes: ["img/barber-king.jpg"],
+    imagenes: ["img/barber-king.webp"],
   },
   {
     titulo: "Frutería Tío Rico — Campaña de diciembre",
@@ -124,7 +124,7 @@ const proyectos = [
     reto: "Querían vender en diciembre, pero no tenían fotos profesionales del producto.",
     idea: "Ilustración de temporada alrededor de una foto real y precios claros por combo.",
     resultado: "Una campaña lista para vender desde el celular: caja maxi, mini y combo navideño.",
-    imagenes: ["img/fruteria-1.jpg", "img/fruteria-2.jpg"],
+    imagenes: ["img/fruteria-1.webp", "img/fruteria-2.webp"],
   },
   {
     titulo: "Black Burger — Combo Kíng",
@@ -136,7 +136,7 @@ const proyectos = [
     reto: "El combo se perdía en el menú, entre todas las demás opciones.",
     idea: "Darle nombre propio —Combo Kíng— y poner el precio en grande, sin rodeos.",
     resultado: "Una pieza que se lee igual impresa en el local y en el feed de Instagram.",
-    imagenes: ["img/black-burger.jpg"],
+    imagenes: ["img/black-burger.webp"],
   },
   {
     titulo: "VIPER × Nike NOCTA",
@@ -148,13 +148,13 @@ const proyectos = [
     reto: "El texto competía con el producto y la silueta del tenis se perdía.",
     idea: "Jerarquía limpia: fondo negro, el producto manda y el texto se hace a un lado.",
     resultado: "La silueta es la protagonista, y el precio y la colección se leen sin taparla.",
-    imagenes: ["img/ropa-1.jpg"],
+    imagenes: ["img/ropa-1.webp"],
   },
 ];
 
 // BUCLE for: genera las 14 rutas del brand book de VIPER
 for (let i = 1; i <= 14; i++) {
-  proyectos[0].imagenes.push(`img/viper-${i}.jpg`);
+  proyectos[0].imagenes.push(`img/viper-${i}.webp`);
 }
 
 /* ---------- 2. FUNCIONES DE AYUDA ---------- */
@@ -163,6 +163,10 @@ function formatoPrecio(valor) {
 }
 function dosDigitos(n) {
   return n < 10 ? "0" + n : String(n);
+}
+// Versión pequeña (600 px) de una imagen: "img/ropa-1.webp" → "img/ropa-1-600.webp"
+function miniatura(ruta) {
+  return ruta.replace(".webp", "-600.webp");
 }
 function enlaceWhatsapp(mensaje) {
   return `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
@@ -258,7 +262,10 @@ for (let i = 0; i < proyectos.length; i++) {
   catalogo.innerHTML += `
     <figure class="pieza">
       <button class="pieza-abrir" type="button" data-abrir="${i}" aria-label="Ver la historia de ${p.titulo}">
-        <img class="pieza-img" src="${p.imagenes[0]}" alt="${p.titulo}" loading="lazy" draggable="false">
+        <img class="pieza-img" src="${miniatura(p.imagenes[0])}"
+             srcset="${miniatura(p.imagenes[0])} 600w, ${p.imagenes[0]} 1200w"
+             sizes="(max-width: 900px) 50vw, 20vw"
+             alt="${p.titulo}" loading="lazy" decoding="async" draggable="false">
       </button>
       <figcaption class="pieza-pie">
         <div>
@@ -358,7 +365,7 @@ function pintarPedido() {
     const p = proyectos[indice];
     html += `
       <li class="pedido-item">
-        <img src="${p.imagenes[0]}" alt="" draggable="false">
+        <img src="${miniatura(p.imagenes[0])}" alt="" loading="lazy" decoding="async" draggable="false">
         <div><p>${p.titulo}</p><p class="etiqueta">${p.categoria}</p></div>
         <button type="button" class="boton-icono" data-quitar="${indice}" aria-label="Quitar ${p.corto}">✕</button>
       </li>`;

@@ -23,8 +23,9 @@
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   # La página no pide cámara, micrófono, ubicación ni pagos
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-  # Misma política del <meta> de index.html, más frame-ancestors (solo funciona como cabecera)
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  # Misma política del <meta> de index.html (todo solo desde este sitio),
+  # más frame-ancestors (solo funciona como cabecera)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>
 
 # 3. Protección de los flyers
@@ -34,11 +35,11 @@
   RewriteEngine On
   RewriteCond %{HTTP_REFERER} !^$
   RewriteCond %{HTTP_REFERER}@@%{HTTP_HOST} !^https?://([^/:]+)[^@]*@@\1$ [NC]
-  RewriteRule \.(jpe?g|png|webp|gif)$ - [F,NC,L]
+  RewriteRule \.(jpe?g|png|webp|avif|gif)$ - [F,NC,L]
 </IfModule>
 # 3b. Refuerzo moderno: el navegador solo entrega las imágenes a tu propio sitio
 <IfModule mod_headers.c>
-  <FilesMatch "\.(jpe?g|png|webp|gif)$">
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif)$">
     Header always set Cross-Origin-Resource-Policy "same-origin"
     Header always set X-Robots-Tag "noimageindex"
   </FilesMatch>
@@ -51,7 +52,41 @@ AddCharset UTF-8 .html .css .js
 # 4b. No mostrar el listado de carpetas
 Options -Indexes
 
+# 4c. Tipos de archivo modernos (imágenes WebP/AVIF y fuentes WOFF2)
+AddType image/webp .webp
+AddType image/avif .avif
+AddType font/woff2 .woff2
+
+# 4d. Compresión: Brotli si el servidor lo tiene; si no, gzip.
+#     (La CDN de Hostinger ya entrega en Brotli; esto es el respaldo.)
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain application/javascript text/javascript image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml
+</IfModule>
+
+# 4e. Caché del navegador: lo que no cambia se guarda y no se vuelve a descargar
+<IfModule mod_headers.c>
+  # La página siempre se revisa, para que los cambios se vean al instante
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Estilos y scripts: 1 semana (en index.html llevan ?v= para forzar la versión nueva)
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # Imágenes: 30 días
+  <FilesMatch "\.(webp|avif|jpe?g|png|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # Fuentes: 1 año (nunca cambian)
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
 # 5. Bloquear archivos que no deben ser públicos
-<FilesMatch "\.(zip|md|png|psd|ai|log|json|env|bak|ps1)$|^\.|^_headers$">
+<FilesMatch "\.(zip|md|png|psd|ai|log|json|env|bak|ps1|mjs|lock)$|^\.|^_headers$">
   Require all denied
 </FilesMatch>

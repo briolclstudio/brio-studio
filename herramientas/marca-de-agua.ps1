@@ -2,13 +2,15 @@
 # BRIO_STUDIO — Marca de agua para los flyers del portafolio
 #
 # Toma los ORIGINALES (que se quedan en tu computador, sin tocar)
-# y crea en img/ versiones para la web:
+# y crea en herramientas\marcadas\ versiones para la web
+# (luego optimizar-imagenes.mjs las pasa a WebP dentro de img/):
 #   - más pequeñas (máx. 1200 px): sirven para ver, no para imprimir
 #   - con "© BRIO_STUDIO" repetido en diagonal
 #   - con una firma en la esquina
 #
 # Cómo usarlo (desde la carpeta del portafolio):
 #   powershell -ExecutionPolicy Bypass -File herramientas\marca-de-agua.ps1
+#   node herramientas\optimizar-imagenes.mjs
 #
 # Para agregar un flyer nuevo: súmalo a la lista $piezas de abajo.
 # =========================================================
@@ -17,7 +19,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing, System.IO.Compression.FileSystem
 
 $raiz    = Split-Path $PSScriptRoot -Parent
-$destino = Join-Path $raiz 'img'
+$destino = Join-Path $PSScriptRoot 'marcadas'   # paso intermedio (no se sube a GitHub)
 New-Item -ItemType Directory -Force $destino | Out-Null
 
 # ---------- Configuración (variables) ----------
@@ -25,7 +27,7 @@ $ladoMaximo  = 1200                     # tamaño máximo en píxeles
 $textoMarca  = '© BRIO_STUDIO'
 $firma       = '© BRIO_STUDIO · Lucas Chavarro López · Uso exclusivo de portafolio'
 $opacidad    = 38                       # 0–255: qué tan visible es la marca diagonal
-$calidadJpg  = 80
+$calidadJpg  = 92                       # alta: el WebP final se comprime después
 
 # ---------- Lista de piezas (origen → archivo web) ----------
 $piezas = @(

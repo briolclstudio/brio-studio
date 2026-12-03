@@ -98,9 +98,8 @@ Hostinger lo publica en uno o dos minutos.
 3. Si no ves el cambio: hPanel → **Rendimiento / Caché** → **Limpiar caché**, y recarga con `Ctrl + F5`.
 
 > Ojo: GitHub no recibe los originales (`.png`, `.zip`, carpetas de clientes): el `.gitignore` los deja fuera a propósito.
-> Si agregas un flyer nuevo, primero corre la marca de agua para que el `.jpg` protegido quede en `img/`.
-
-¿Flyer nuevo? Primero corre `herramientas\marca-de-agua.ps1` (ver `SEGURIDAD.md`) y sube el `.jpg` nuevo a `public_html/img/`.
+> Si agregas un flyer nuevo, primero corre la marca de agua y la optimización para que el `.webp` protegido quede en `img/` (ver `SEGURIDAD.md`).
+> Si cambias `styles.css`, `script.js` o `efectos.js`, sube el número `?v=` en `index.html` para que los visitantes reciban la versión nueva.
 
 ## Si algo falla
 

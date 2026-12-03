@@ -44,11 +44,13 @@ y la más importante viaja **dentro** de la imagen:
 **Para agregar un flyer nuevo:**
 1. Pon el original (.png) en la carpeta del portafolio.
 2. Súmalo a la lista `$piezas` de `herramientas\marca-de-agua.ps1`.
-3. Ejecuta:
+3. Ejecuta (la primera vez, antes: `cd herramientas; npm install; cd ..`):
    ```
    powershell -ExecutionPolicy Bypass -File herramientas\marca-de-agua.ps1
+   node herramientas\optimizar-imagenes.mjs
    ```
-4. Agrega el proyecto en `script.js` apuntando a `img/tu-archivo.jpg`.
+   El primero pone la marca de agua; el segundo crea en `img/` el `.webp` de 1200 px y el `-600.webp` para el catálogo.
+4. Agrega el proyecto en `script.js` apuntando a `img/tu-archivo.webp` (la miniatura se busca sola).
 
 Para que la marca sea más o menos visible, cambia `$opacidad` en el script (hoy 38 de 255).
 
@@ -60,7 +62,9 @@ index.html
 styles.css
 script.js
 efectos.js
-img/            (solo los .jpg optimizados)
+img/            (solo los .webp optimizados)
+fonts/          (las 3 fuentes .woff2)
+js/             (GSAP)
 .htaccess       (o _headers, según el hosting)
 ```
 

@@ -30,3 +30,8 @@ desktop.ini
 # Secretos (por si algún día los hay)
 .env
 .env.*
+
+# Herramientas locales
+herramientas/node_modules/
+herramientas/marcadas/
+herramientas/package-lock.json
