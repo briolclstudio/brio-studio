@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     BRIO_STUDIO — PARTE 2: HTML
+     Estructura, textos, imágenes, enlaces y formulario.
+     Las listas vacías se llenan con BUCLES desde script.js
+     y las animaciones artísticas viven en efectos.js
+     ========================================================= -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEGURIDAD: Política de Seguridad de Contenido (CSP).
+       Solo deja cargar código y estilos de este sitio, de Google Fonts y de GSAP (cdnjs).
+       Si alguien lograra inyectar un <script> de otro lado, el navegador lo bloquea. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>BRIO_STUDIO — Diseño gráfico y de marca</title>
+  <meta name="description" content="Lucas Chavarro López, diseñador gráfico en Bogotá. Identidad de marca, piezas promocionales, empaques y locales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== CABECERA ========== -->
+  <header class="cabecera">
+    <a href="#inicio" class="logo">BRIO_STUDIO</a>
+    <nav>
+      <ul id="menu" class="menu">
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proyectos">Catálogo</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="cabecera-acciones">
+      <!-- Aquí "aterrizan" las piezas (fly to cart) -->
+      <button id="boton-pedido" class="boton-pedido" type="button" aria-controls="pedido" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="solo-escritorio">Pedido</span>
+        <span id="contador-pedido" class="contador vacio">0</span>
+      </button>
+      <button id="boton-menu" class="boton-menu" type="button" aria-expanded="false" aria-controls="menu">
+        <span>Menú</span>
+        <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== PORTADA ASCII (interactiva) ========== -->
+    <section id="inicio" class="portada" aria-label="BRIO_STUDIO">
+      <canvas id="ascii" aria-hidden="true"></canvas>
+      <div class="portada-marco">
+        <p class="etiqueta">Diseño gráfico y de marca · Bogotá</p>
+        <p class="etiqueta solo-escritorio">Mueve el cursor sobre el nombre</p>
+      </div>
+      <a href="#presentacion" class="portada-bajar etiqueta">Desliza <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- ========== PRESENTACIÓN ========== -->
+    <section id="presentacion" class="hero contenedor">
+      <h1>Diseño marcas <em>que se recuerdan.</em></h1>
+      <p class="hero-texto">
+        Soy <strong>Lucas Chavarro López</strong>, diseñador gráfico en Bogotá.
+        En BRIO_STUDIO construyo identidades, piezas para redes y empaques para
+        negocios que quieren verse como lo que son.
+      </p>
+      <div class="botones">
+        <a href="#proyectos" class="boton"><span class="texto">Ver catálogo</span></a>
+        <a href="#planes" class="boton boton-borde"><span class="texto">Ver planes</span></a>
+      </div>
+      <p id="disponibilidad" class="disponibilidad"></p>
+    </section>
+
+    <!-- ========== STORYTELLING (se ilumina con el scroll) ========== -->
+    <section id="historia" class="historia" aria-label="Cómo nace una marca">
+      <div class="historia-pegada contenedor">
+        <div class="historia-cabecera">
+          <span id="historia-numero" class="historia-numero">01</span>
+          <p class="etiqueta">Capítulo — <span id="historia-capitulo">El problema</span></p>
+        </div>
+        <!-- Las palabras se crean con un BUCLE en script.js -->
+        <div id="historia-texto" class="historia-texto"></div>
+        <div class="historia-progreso"><span id="historia-barra"></span></div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section id="servicios" class="contenedor seccion">
+      <div class="seccion-cabecera">
+        <h2>Servicios</h2>
+        <p>Trabajo con negocios pequeños y medianos que necesitan verse profesionales desde la primera pieza hasta el empaque y el local.</p>
+      </div>
+      <ol id="lista-servicios" class="servicios"></ol>
+    </section>
+
+    <!-- ========== CATÁLOGO (tipografía cinética) ========== -->
+    <section id="proyectos" class="seccion catalogo-seccion">
+      <div class="seccion-cabecera contenedor">
+        <h2>Catálogo</h2>
+        <p>Toca una pieza para conocer su historia. Con el <strong>+</strong> la guardas en tu pedido y me la mandas como referencia.</p>
+      </div>
+      <!-- Las piezas se crean con un BUCLE en script.js -->
+      <div id="catalogo" class="catalogo"></div>
+    </section>
+
+    <!-- ========== PROCESO ========== -->
+    <section class="contenedor seccion">
+      <div class="seccion-cabecera">
+        <h2>De la idea al local abierto</h2>
+        <p>Una sola marca, desde el logotipo hasta la fachada y el empaque.</p>
+      </div>
+      <ol id="lista-pasos" class="pasos"></ol>
+    </section>
+
+    <!-- ========== PLANES ========== -->
+    <section id="planes" class="contenedor seccion">
+      <div class="seccion-cabecera">
+        <h2>Precios claros</h2>
+        <p>Cuatro planes cerrados, sin cotizaciones. Eliges, encargas y empezamos.</p>
+      </div>
+      <div id="grid-planes" class="planes"></div>
+      <p class="etiqueta nota">Todos los planes incluyen dos rondas de ajustes y archivos finales.</p>
+    </section>
+
+    <!-- ========== SOBRE MÍ ========== -->
+    <section id="sobre-mi" class="contenedor seccion sobre-mi">
+      <div class="monograma" aria-hidden="true">
+        <span class="etiqueta">Diseñador gráfico</span>
+        <span class="iniciales">LC</span>
+        <span class="etiqueta">Bogotá · Desde 2026</span>
+      </div>
+      <div>
+        <p class="etiqueta">Sobre mí</p>
+        <h2>Hago que un negocio se vea como lo que <em>quiere ser.</em></h2>
+        <p>
+          Soy Lucas Chavarro López, fundador de BRIO_STUDIO. Diseño identidades y piezas
+          para negocios que todavía no tienen un departamento de diseño, pero sí algo
+          claro que decir. Trabajo con concepto, tipografía y jerarquía: que se entienda
+          rápido y se recuerde después.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== CONTACTO (FORMULARIO) ========== -->
+    <section id="contacto" class="contenedor seccion contacto">
+      <div class="seccion-cabecera">
+        <h2>Hablemos de tu marca</h2>
+        <p>Cuéntame qué necesitas y te respondo por WhatsApp.</p>
+      </div>
+      <!-- method="post": si el JavaScript fallara, los datos nunca quedan visibles en la URL -->
+      <form id="formulario" class="formulario" method="post" novalidate>
+        <div class="campo">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Tu nombre">
+        </div>
+        <div class="campo">
+          <label for="f-negocio">Negocio <small>(opcional)</small></label>
+          <input id="f-negocio" name="negocio" type="text" autocomplete="organization" maxlength="80" placeholder="Nombre de tu negocio">
+        </div>
+        <div class="campo campo-ancho">
+          <label for="f-plan">Plan que te interesa</label>
+          <select id="f-plan" name="plan">
+            <option>Aún no sé, quiero asesoría</option>
+          </select>
+        </div>
+        <div class="campo campo-ancho">
+          <label for="f-mensaje">Tu proyecto</label>
+          <textarea id="f-mensaje" name="mensaje" rows="4" maxlength="800" placeholder="¿Qué vendes, a quién y qué necesitas?"></textarea>
+        </div>
+        <div class="campo-ancho acciones">
+          <button type="submit" class="boton"><span class="texto">Enviar por WhatsApp</span></button>
+          <p id="aviso-form" class="aviso" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ========== PIE ========== -->
+  <footer class="pie contenedor">
+    <a href="#inicio" class="logo">BRIO_STUDIO</a>
+    <ul class="redes">
+      <li><a class="enlace-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      <li><a href="https://brio-studio.base44.app" target="_blank" rel="noopener noreferrer">Sitio actual</a></li>
+    </ul>
+    <p class="etiqueta">© <span id="anio"></span> <span id="firma"></span></p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="flotante enlace-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </a>
+
+  <!-- ========== RELATO DE UNA PIEZA (tipografía cinética) ========== -->
+  <div id="relato" class="relato" role="dialog" aria-modal="true" aria-label="Historia de la pieza" hidden>
+    <div class="relato-fondo"></div>
+    <div id="tipo" class="tipo" aria-hidden="true"></div>
+    <button id="relato-volver" class="relato-volver" type="button">
+      <svg viewBox="0 0 50 9" width="50" aria-hidden="true"><path d="M0 4.5l5-3M0 4.5l5 3M50 4.5H0" fill="none" stroke="currentColor"/></svg>
+      <span class="etiqueta">Volver al catálogo</span>
+    </button>
+    <article class="relato-articulo">
+      <div class="relato-img-wrap"><img class="relato-img" src="" alt=""></div>
+      <div class="relato-cuerpo">
+        <span class="relato-numero"></span>
+        <h2 class="relato-titulo"></h2>
+        <p class="etiqueta relato-meta"></p>
+        <ol class="actos">
+          <li class="acto"><span class="etiqueta">I — El reto</span><p data-acto="reto"></p></li>
+          <li class="acto"><span class="etiqueta">II — La idea</span><p data-acto="idea"></p></li>
+          <li class="acto"><span class="etiqueta">III — El resultado</span><p data-acto="resultado"></p></li>
+        </ol>
+        <div class="relato-acciones">
+          <button class="boton relato-agregar" type="button" data-agregar="0"><span class="texto">Quiero algo así +</span></button>
+          <button class="boton boton-borde relato-galeria" type="button" data-galeria="0"><span class="texto">Ver pieza completa</span></button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ========== MI PEDIDO (panel lateral) ========== -->
+  <div id="pedido-fondo" class="pedido-fondo"></div>
+  <aside id="pedido" class="pedido" aria-hidden="true" aria-labelledby="pedido-titulo">
+    <div class="pedido-cabecera">
+      <h2 id="pedido-titulo">Mi pedido</h2>
+      <button id="pedido-cerrar" class="boton-icono" type="button" aria-label="Cerrar pedido">✕</button>
+    </div>
+    <p class="pedido-intro">Piezas que te gustaron. Me las mandas por WhatsApp y armamos algo así para tu negocio.</p>
+    <ul id="pedido-lista" class="pedido-lista"></ul>
+    <a id="pedido-enviar" class="boton deshabilitado" target="_blank" rel="noopener noreferrer"><span class="texto">Enviar por WhatsApp</span></a>
+  </aside>
+
+  <!-- Aviso pequeño -->
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+  <!-- Galería modal -->
+  <dialog id="galeria" class="galeria">
+    <div class="galeria-barra">
+      <p id="galeria-titulo" class="galeria-titulo"></p>
+      <p id="galeria-contador" class="etiqueta"></p>
+      <button id="galeria-cerrar" class="boton-icono" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="galeria-cuerpo">
+      <button id="galeria-anterior" class="boton-icono flecha" type="button" aria-label="Anterior">←</button>
+      <img id="galeria-imagen" src="" alt="">
+      <button id="galeria-siguiente" class="boton-icono flecha" type="button" aria-label="Siguiente">→</button>
+    </div>
+  </dialog>
+
+  <!-- GSAP: librería de animación para la transición cinética -->
+  <!-- SEGURIDAD: "integrity" (SRI) es la huella del archivo. Si alguien lo modifica
+       en el servidor externo, la huella no coincide y el navegador NO lo ejecuta. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+          integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="script.js"></script>
+  <script src="efectos.js"></script>
+</body>
+</html>

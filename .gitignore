@@ -1,0 +1,32 @@
+# =========================================================
+# BRIO_STUDIO — Lo que NUNCA se sube a GitHub
+# El repositorio es público: aquí quedan fuera los originales
+# en alta resolución y el material completo de los clientes.
+# =========================================================
+
+# Originales de los flyers (alta resolución, sin marca de agua)
+*.png
+*.psd
+*.ai
+Barberias/
+Ropa/
+Fruteria tio rico/
+
+# Brand book completo del cliente y cualquier comprimido
+*.zip
+*.rar
+publicar/
+
+# Configuración local de herramientas
+.claude/
+.vscode/
+node_modules/
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secretos (por si algún día los hay)
+.env
+.env.*

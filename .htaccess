@@ -1,0 +1,53 @@
+# =========================================================
+# BRIO_STUDIO — Seguridad del servidor (Apache / LiteSpeed, p. ej. Hostinger)
+# Este archivo se sube junto a index.html. Si tu hosting es Netlify
+# o Cloudflare Pages, usa el archivo _headers en su lugar.
+# =========================================================
+
+# 1. Siempre por HTTPS (candado)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# 2. Cabeceras de seguridad
+<IfModule mod_headers.c>
+  # El navegador recuerda usar HTTPS durante 1 año
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Nadie puede meter tu sitio dentro de un <iframe> (evita "clickjacking")
+  Header always set X-Frame-Options "DENY"
+  # El navegador no adivina tipos de archivo
+  Header always set X-Content-Type-Options "nosniff"
+  # Al salir a otro sitio solo se comparte tu dominio, no la ruta completa
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # La página no pide cámara, micrófono, ubicación ni pagos
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Misma política del <meta> de index.html, más frame-ancestors (solo funciona como cabecera)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# 3. Protección de los flyers
+# 3a. Anti-hotlinking: otra web no puede mostrar tus imágenes enlazándolas
+#     desde tu servidor. Funciona con cualquier dominio (no hay que editarlo).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_REFERER} !^$
+  RewriteCond %{HTTP_REFERER}@@%{HTTP_HOST} !^https?://([^/:]+)[^@]*@@\1$ [NC]
+  RewriteRule \.(jpe?g|png|webp|gif)$ - [F,NC,L]
+</IfModule>
+# 3b. Refuerzo moderno: el navegador solo entrega las imágenes a tu propio sitio
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|webp|gif)$">
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set X-Robots-Tag "noimageindex"
+  </FilesMatch>
+</IfModule>
+
+# 4. No mostrar el listado de carpetas
+Options -Indexes
+
+# 5. Bloquear archivos que no deben ser públicos
+<FilesMatch "\.(zip|md|png|psd|ai|log|json|env|bak|ps1)$|^\.">
+  Require all denied
+</FilesMatch>
