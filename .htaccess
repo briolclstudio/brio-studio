@@ -44,10 +44,14 @@
   </FilesMatch>
 </IfModule>
 
-# 4. No mostrar el listado de carpetas
+# 4. Codificación: acentos y ñ siempre correctos
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js
+
+# 4b. No mostrar el listado de carpetas
 Options -Indexes
 
 # 5. Bloquear archivos que no deben ser públicos
-<FilesMatch "\.(zip|md|png|psd|ai|log|json|env|bak|ps1)$|^\.">
+<FilesMatch "\.(zip|md|png|psd|ai|log|json|env|bak|ps1)$|^\.|^_headers$">
   Require all denied
 </FilesMatch>
