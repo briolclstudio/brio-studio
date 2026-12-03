@@ -70,11 +70,35 @@ Necesitas 3 cosas: **un dominio**, **un sitio vacío** y **subir el paquete**.
 
 ---
 
+## Opción B — Publicar desde GitHub (automático) ⭐
+
+Tu código vive en **https://github.com/briolclstudio/brio-studio** (público, rama `main`).
+Si conectas Hostinger a GitHub, cada vez que subas un cambio el sitio se actualiza solo: sin zip ni Administrador de archivos.
+
+1. Crea el sitio vacío (paso 2 de arriba).
+2. hPanel → tu sitio → **Avanzado → Git** (o "Implementar desde GitHub") → **Conectar con GitHub** y autoriza a Hostinger.
+3. Elige el repositorio `brio-studio`, rama `main`, carpeta destino vacía (`public_html`).
+4. Activa el **despliegue automático**.
+
+> También puedes pedirle a Claude: *"publica brio-studio en mi dominio"*: usa el conector de Hostinger para hacerlo.
+
 ## Cuando cambies algo
 
+**Con GitHub (opción B):** guarda los cambios y súbelos:
+```
+git add -A
+git commit -m "Describe aquí qué cambiaste"
+git push
+```
+Hostinger lo publica en uno o dos minutos.
+
+**Sin GitHub:**
 1. Edita los archivos en tu computador.
 2. En el Administrador de archivos, sube **solo los archivos que cambiaste** a `public_html` y elige **reemplazar**.
 3. Si no ves el cambio: hPanel → **Rendimiento / Caché** → **Limpiar caché**, y recarga con `Ctrl + F5`.
+
+> Ojo: GitHub no recibe los originales (`.png`, `.zip`, carpetas de clientes): el `.gitignore` los deja fuera a propósito.
+> Si agregas un flyer nuevo, primero corre la marca de agua para que el `.jpg` protegido quede en `img/`.
 
 ¿Flyer nuevo? Primero corre `herramientas\marca-de-agua.ps1` (ver `SEGURIDAD.md`) y sube el `.jpg` nuevo a `public_html/img/`.
 
