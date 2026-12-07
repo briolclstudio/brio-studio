@@ -94,10 +94,11 @@ const proyectos = [
     titulo: "VIPER — Identidad de marca",
     corto: "VIPER",
     cliente: "VIPER Colombia",
+    tipo: "Marca propia",   // Cliente / Marca propia / Concepto
     anio: 2026,
     categoria: "Identidad de marca",
     palabras: ["VIPER", "VENENO", "BELLEZA"],
-    reto: "Una marca de ropa que iba a vivir en prendas, empaques y redes, pero cada pieza se veía por su lado.",
+    reto: "VIPER es mi propia marca de ropa: iba a vivir en prendas, empaques y redes, y cada pieza se veía por su lado.",
     idea: "Una serpiente que se enreda en la tipografía y una frase que lo resume todo: la belleza esconde su veneno.",
     resultado: "Un brandbook de 14 páginas: logo, color, tipografía y aplicaciones. Un solo sistema en vez de piezas sueltas.",
     imagenes: [], // se llena con un bucle (14 páginas del brand book)
@@ -106,18 +107,20 @@ const proyectos = [
     titulo: "Barber King — Corte + Barba",
     corto: "Barber King",
     cliente: "Barber King",
+    tipo: "Concepto",
     anio: 2026,
     categoria: "Pieza promocional",
     palabras: ["CORTE", "BARBA", "KING"],
-    reto: "La oferta no se leía desde la calle: se perdía entre la foto y los adornos.",
-    idea: "Tipografía más grande, la foto del propio local de fondo y el precio como protagonista.",
-    resultado: "Una pieza que se entiende en dos segundos, impresa en la vitrina o en el estado de WhatsApp.",
+    reto: "Proyecto propio: en muchas barberías la oferta no se lee desde la calle, se pierde entre la foto y los adornos.",
+    idea: "Tipografía más grande, la foto de un local de fondo y el precio como protagonista.",
+    resultado: "Una pieza pensada para entenderse en dos segundos, impresa en la vitrina o en el estado de WhatsApp.",
     imagenes: ["img/barber-king.webp"],
   },
   {
     titulo: "Frutería Tío Rico — Campaña de diciembre",
     corto: "Tío Rico",
     cliente: "Frutería Tío Rico",
+    tipo: "Cliente",
     anio: 2025,
     categoria: "Campaña",
     palabras: ["BUÑUELOS", "NAVIDAD", "TÍO RICO"],
@@ -130,22 +133,24 @@ const proyectos = [
     titulo: "Black Burger — Combo Kíng",
     corto: "Black Burger",
     cliente: "Black Burger",
+    tipo: "Concepto",
     anio: 2025,
     categoria: "Pieza promocional",
     palabras: ["COMBO", "KÍNG", "BURGER"],
-    reto: "El combo se perdía en el menú, entre todas las demás opciones.",
+    reto: "Proyecto propio: en muchos menús el combo estrella se pierde entre todas las demás opciones.",
     idea: "Darle nombre propio —Combo Kíng— y poner el precio en grande, sin rodeos.",
-    resultado: "Una pieza que se lee igual impresa en el local y en el feed de Instagram.",
+    resultado: "Una pieza pensada para leerse igual impresa en el local y en el feed de Instagram.",
     imagenes: ["img/black-burger.webp"],
   },
   {
-    titulo: "VIPER × Nike NOCTA",
+    titulo: "VIPER × Nike NOCTA — Concepto",
     corto: "NOCTA",
     cliente: "VIPER Colombia",
+    tipo: "Concepto",
     anio: 2026,
     categoria: "Contenido de producto",
     palabras: ["NOCTA", "HOT STEP", "VIPER"],
-    reto: "El texto competía con el producto y la silueta del tenis se perdía.",
+    reto: "Una colaboración imaginada, sin relación con Nike. El reto: que el texto no compita con el producto ni tape la silueta del tenis.",
     idea: "Jerarquía limpia: fondo negro, el producto manda y el texto se hace a un lado.",
     resultado: "La silueta es la protagonista, y el precio y la colección se leen sin taparla.",
     imagenes: ["img/ropa-1.webp"],
@@ -270,7 +275,7 @@ for (let i = 0; i < proyectos.length; i++) {
       <figcaption class="pieza-pie">
         <div>
           <h3>${dosDigitos(i + 1)} — ${p.corto}</h3>
-          <p class="etiqueta">${p.categoria} · ${p.anio}</p>
+          <p class="etiqueta">${p.tipo} · ${p.categoria} · ${p.anio}</p>
         </div>
         <button class="pieza-agregar" type="button" data-agregar="${i}" aria-label="Agregar ${p.corto} a mi pedido">+</button>
       </figcaption>

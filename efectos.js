@@ -287,7 +287,7 @@
     relato.querySelector(".relato-img").alt = p.titulo;
     relato.querySelector(".relato-numero").textContent = dosDigitos(i + 1);
     relato.querySelector(".relato-titulo").textContent = p.titulo;
-    relato.querySelector(".relato-meta").textContent = `${p.cliente} · ${p.anio} · ${p.categoria}`;
+    relato.querySelector(".relato-meta").textContent = `${p.tipo} · ${p.anio} · ${p.categoria}`;
     relato.querySelector('[data-acto="reto"]').textContent = p.reto;
     relato.querySelector('[data-acto="idea"]').textContent = p.idea;
     relato.querySelector('[data-acto="resultado"]').textContent = p.resultado;
