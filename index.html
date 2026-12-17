@@ -16,12 +16,134 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>BRIO_STUDIO — Diseño gráfico y de marca</title>
   <meta name="description" content="Lucas Chavarro López, diseñador gráfico en Bogotá. Identidad de marca, piezas promocionales, empaques y locales.">
+  <!-- Dirección oficial de la página (el sitio responde con y sin "www") -->
+  <link rel="canonical" href="https://briostudio.com.co/">
+  <!-- Versiones para agentes de IA: la página en Markdown y el resumen llms.txt -->
+  <link rel="alternate" type="text/markdown" href="/index.md">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <!-- DATOS ESTRUCTURADOS (JSON-LD): una ficha que Google y los asistentes de IA
+       leen para saber quién es el estudio, dónde está y cómo contactarlo.
+       No es código que se ejecute, así que la CSP no lo bloquea. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://briostudio.com.co/#estudio",
+        "name": "BRIO_STUDIO",
+        "url": "https://briostudio.com.co/",
+        "description": "Estudio de diseño gráfico y de marca en Bogotá. Identidad de marca, piezas promocionales, empaques y locales.",
+        "slogan": "Hago que un negocio se vea como lo que quiere ser.",
+        "foundingDate": "2026",
+        "founder": { "@id": "https://briostudio.com.co/#lucas" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bogotá",
+          "addressRegion": "Bogotá D.C.",
+          "addressCountry": "CO"
+        },
+        "areaServed": { "@type": "Country", "name": "Colombia" },
+        "knowsLanguage": "es",
+        "telephone": "+57 310 546 3329",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "ventas",
+          "telephone": "+57 310 546 3329",
+          "url": "https://wa.me/573105463329",
+          "availableLanguage": "es"
+        },
+        "knowsAbout": ["Identidad de marca", "Diseño gráfico", "Piezas promocionales", "Diseño de empaques", "Diseño de locales", "Diseño web"],
+        "sameAs": ["https://www.instagram.com/briostudio.lcl/"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Planes de BRIO_STUDIO",
+          "itemListElement": [
+            { "@type": "Offer", "name": "Plan Flyers", "description": "3 diseños de flyer para redes e impresión, 2 rondas de ajustes. Entrega en 3 a 5 días hábiles.", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 80000, "priceCurrency": "COP" } },
+            { "@type": "Offer", "name": "Identidad de marca", "description": "Concepto, logotipo, paleta, tipografía, brandbook en PDF y aplicaciones básicas. Entrega en 2 a 3 semanas.", "price": 900000, "priceCurrency": "COP" },
+            { "@type": "Offer", "name": "Sitio web", "description": "Sitio de hasta 5 secciones con versión móvil y botón a WhatsApp. Entrega en 2 a 3 semanas.", "price": 1200000, "priceCurrency": "COP" },
+            { "@type": "Offer", "name": "Identidad + Sitio web", "description": "Los planes Identidad de marca y Sitio web juntos. Entrega en 3 a 4 semanas.", "price": 1950000, "priceCurrency": "COP" }
+          ]
+        }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://briostudio.com.co/#tio-rico",
+        "name": "Frutería Tío Rico — Campaña de diciembre",
+        "genre": "Campaña",
+        "dateCreated": "2025",
+        "description": "Trabajo para un cliente real, la Frutería Tío Rico: campaña navideña con ilustración de temporada alrededor de una foto real del producto y precios claros por combo.",
+        "creator": { "@id": "https://briostudio.com.co/#estudio" },
+        "image": "https://briostudio.com.co/img/fruteria-1.webp"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://briostudio.com.co/#viper",
+        "name": "VIPER — Identidad de marca",
+        "genre": "Identidad de marca",
+        "dateCreated": "2026",
+        "description": "Marca de ropa propia de Lucas Chavarro López (no es un cliente): brandbook de 14 páginas con logo, color, tipografía y aplicaciones.",
+        "creator": { "@id": "https://briostudio.com.co/#estudio" },
+        "image": "https://briostudio.com.co/img/viper-1.webp"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://briostudio.com.co/#barber-king",
+        "name": "Barber King — Corte + Barba",
+        "genre": "Pieza promocional",
+        "dateCreated": "2026",
+        "creativeWorkStatus": "Concepto",
+        "description": "Proyecto de concepto, no un encargo de cliente: pieza promocional para barbería con el precio como protagonista.",
+        "creator": { "@id": "https://briostudio.com.co/#estudio" },
+        "image": "https://briostudio.com.co/img/barber-king.webp"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://briostudio.com.co/#black-burger",
+        "name": "Black Burger — Combo Kíng",
+        "genre": "Pieza promocional",
+        "dateCreated": "2025",
+        "creativeWorkStatus": "Concepto",
+        "description": "Proyecto de concepto, no un encargo de cliente: pieza para el combo estrella de una hamburguesería, pensada para local e Instagram.",
+        "creator": { "@id": "https://briostudio.com.co/#estudio" },
+        "image": "https://briostudio.com.co/img/black-burger.webp"
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://briostudio.com.co/#nocta",
+        "name": "Nike × NOCTA Hot Step 2 — Concepto",
+        "genre": "Contenido de producto",
+        "dateCreated": "2026",
+        "creativeWorkStatus": "Concepto",
+        "description": "Proyecto de concepto propio, sin relación con Nike ni NOCTA: pieza de producto con fondo negro donde la silueta del tenis es la protagonista.",
+        "creator": { "@id": "https://briostudio.com.co/#estudio" },
+        "image": "https://briostudio.com.co/img/ropa-1.webp"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://briostudio.com.co/#lucas",
+        "name": "Lucas Chavarro López",
+        "jobTitle": "Diseñador gráfico",
+        "worksFor": { "@id": "https://briostudio.com.co/#estudio" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://briostudio.com.co/#sitio",
+        "url": "https://briostudio.com.co/",
+        "name": "BRIO_STUDIO",
+        "inLanguage": "es-CO",
+        "publisher": { "@id": "https://briostudio.com.co/#estudio" }
+      }
+    ]
+  }
+  </script>
   <!-- VELOCIDAD: las dos fuentes principales se piden de una vez, sin esperar al CSS.
        Están alojadas en este mismo servidor (sin depender de Google Fonts). -->
   <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
   <!-- "?v=" es la versión: súbela cuando cambies el archivo para que el navegador no use la copia vieja -->
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -186,7 +308,10 @@
   <footer class="pie contenedor">
     <a href="#inicio" class="logo">BRIO_STUDIO</a>
     <ul class="redes">
-      <li><a class="enlace-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="terminos.html">Términos y privacidad</a></li>
+      <li><a class="enlace-whatsapp" href="https://wa.me/573105463329" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
       <li><a href="https://www.instagram.com/briostudio.lcl/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
       <li><a href="https://brio-studio.base44.app" target="_blank" rel="noopener noreferrer">Sitio actual</a></li>
     </ul>

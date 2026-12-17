@@ -56,20 +56,27 @@ Options -Indexes
 AddType image/webp .webp
 AddType image/avif .avif
 AddType font/woff2 .woff2
+# robots.txt y sitemap.xml (para buscadores y agentes de IA)
+AddType text/plain .txt
+AddType application/xml .xml
+AddCharset UTF-8 .txt .xml
+# Versión en Markdown de la página (para agentes de IA)
+AddType text/markdown .md
+AddCharset UTF-8 .md
 
 # 4d. Compresión: Brotli si el servidor lo tiene; si no, gzip.
 #     (La CDN de Hostinger ya entrega en Brotli; esto es el respaldo.)
 <IfModule mod_brotli.c>
-  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain application/javascript text/javascript image/svg+xml
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain application/javascript text/javascript image/svg+xml application/xml
 </IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml application/xml
 </IfModule>
 
 # 4e. Caché del navegador: lo que no cambia se guarda y no se vuelve a descargar
 <IfModule mod_headers.c>
-  # La página siempre se revisa, para que los cambios se vean al instante
-  <FilesMatch "\.html$">
+  # La página (y robots.txt / sitemap.xml) siempre se revisa, para que los cambios se vean al instante
+  <FilesMatch "\.(html|txt|xml|md)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   # Estilos y scripts: 1 semana (en index.html llevan ?v= para forzar la versión nueva)
@@ -86,7 +93,27 @@ AddType font/woff2 .woff2
   </FilesMatch>
 </IfModule>
 
+# 4f. Agentes de IA
+# Si un agente pide la página en Markdown (cabecera "Accept: text/markdown"),
+# recibe index.md en vez de index.html. Los navegadores siguen viendo el HTML.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(index\.html)?$ /index.md [L]
+</IfModule>
+<IfModule mod_headers.c>
+  # La portada avisa dónde están su versión Markdown y el resumen llms.txt (RFC 8288)
+  <FilesMatch "^index\.(html|md)$">
+    Header append Vary "Accept"
+    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  </FilesMatch>
+</IfModule>
+
 # 5. Bloquear archivos que no deben ser públicos
 <FilesMatch "\.(zip|md|png|psd|ai|log|json|env|bak|ps1|mjs|lock)$|^\.|^_headers$">
   Require all denied
 </FilesMatch>
+# ...excepto index.md, que es la versión pública de la portada para agentes de IA
+<Files "index.md">
+  Require all granted
+</Files>

@@ -1,0 +1,12 @@
+# BRIO_STUDIO — Instrucciones para buscadores y agentes
+# Todo el sitio es público y se puede leer.
+#
+# Content-Signal dice qué se permite hacer con el contenido:
+#   search=yes   -> aparecer en buscadores
+#   ai-input=yes -> que un asistente de IA lo lea para responder (citando el sitio)
+#   ai-train=no  -> no usarlo para entrenar modelos de IA
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://briostudio.com.co/sitemap.xml

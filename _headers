@@ -16,7 +16,20 @@
 # Caché del navegador
 /
   Cache-Control: no-cache
+  Link: </index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml"
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: no-cache
 /*.html
+  Cache-Control: no-cache
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
   Cache-Control: no-cache
 /*.css
   Cache-Control: public, max-age=604800

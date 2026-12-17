@@ -715,7 +715,7 @@ button { font: inherit; color: inherit; }
   padding-bottom: 32px;
   border-top: 1px solid var(--linea);
 }
-.redes { display: flex; gap: 28px; }
+.redes { display: flex; flex-wrap: wrap; gap: 14px 28px; }
 .redes a { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--gris); }
 .redes a:hover { color: var(--verde); }
 
@@ -940,3 +940,17 @@ body:has(.pedido.abierto) .pedido-fondo { opacity: 1; pointer-events: auto; }
   }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- PÁGINAS DE TEXTO (sobre-mi, contacto, términos) ---------- */
+.volver { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--gris); }
+.volver:hover { color: var(--blanco); }
+.pagina { max-width: 760px; display: flex; flex-direction: column; gap: 22px; }
+.pagina h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.pagina h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-top: 24px; }
+.pagina p:not(.etiqueta), .pagina li { color: #d4d4d4; }
+.pagina ul, .pagina ol { display: flex; flex-direction: column; gap: 10px; padding-left: 1.2em; }
+.pagina ul { list-style: disc; }
+.pagina ol { list-style: decimal; }
+.pagina a:not(.boton) { color: var(--blanco); text-underline-offset: 3px; }
+.pagina a:not(.boton):hover { color: var(--verde); }
+.pagina .boton { align-self: flex-start; }

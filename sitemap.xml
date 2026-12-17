@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BRIO_STUDIO — Mapa del sitio: la lista de páginas públicas.
+     Si algún día agregas otra página .html, súmala aquí con su propio <url>. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://briostudio.com.co/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://briostudio.com.co/sobre-mi.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://briostudio.com.co/contacto.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://briostudio.com.co/terminos.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+</urlset>

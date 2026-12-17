@@ -1,0 +1,29 @@
+# BRIO_STUDIO
+
+> Estudio de diseño gráfico y de marca de Lucas Chavarro López en Bogotá, Colombia. Identidad de marca, piezas promocionales, contenido de producto, empaques, diseño de locales y sitios web para negocios pequeños. El contacto es por WhatsApp.
+
+Datos clave:
+
+- Ubicación: Bogotá, Colombia.
+- Contacto: WhatsApp +57 310 546 3329 (https://wa.me/573105463329) e Instagram @briostudio.lcl (https://www.instagram.com/briostudio.lcl/).
+- Idioma: español.
+- Precios en pesos colombianos (COP); son de referencia y cada proyecto se acuerda por escrito.
+
+## Páginas
+
+- [Inicio (versión Markdown)](https://briostudio.com.co/index.md): servicios, planes con precios, catálogo de trabajos y contacto.
+- [Inicio](https://briostudio.com.co/): la página principal.
+- [Sobre mí](https://briostudio.com.co/sobre-mi.html): quién es Lucas Chavarro López y cómo trabaja.
+- [Contacto](https://briostudio.com.co/contacto.html): WhatsApp, teléfono e Instagram.
+- [Términos y privacidad](https://briostudio.com.co/terminos.html): uso del sitio, propiedad de las piezas y datos personales.
+
+## Catálogo
+
+- Frutería Tío Rico — Campaña de diciembre (2025): trabajo para un cliente real.
+- VIPER — Identidad de marca (2026): marca de ropa propia de Lucas, no es un cliente.
+- Barber King, Black Burger y Nike × NOCTA Hot Step 2: proyectos de concepto hechos por iniciativa propia; no son clientes ni tienen relación con esas marcas.
+
+## Opcional
+
+- [Instagram @briostudio.lcl](https://www.instagram.com/briostudio.lcl/)
+- [Mapa del sitio](https://briostudio.com.co/sitemap.xml)
