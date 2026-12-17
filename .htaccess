@@ -105,7 +105,7 @@ AddCharset UTF-8 .md
   # La portada avisa dónde están su versión Markdown y el resumen llms.txt (RFC 8288)
   <FilesMatch "^index\.(html|md)$">
     Header append Vary "Accept"
-    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header set Link "</index.md>; rel=alternate, </llms.txt>; rel=describedby, </sitemap.xml>; rel=sitemap"
   </FilesMatch>
 </IfModule>
 
